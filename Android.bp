@@ -12,3 +12,10 @@ install_symlink {
     installed_location: "firmware/aw_cali.bin",
     symlink_target: "/mnt/vendor/persist/factory/audio/aw_cali.bin",
 }
+
+install_symlink {
+    name: "firmware_bdwlan_corfur_symlink",
+    vendor: true,
+    installed_location: "firmware/bdwlan.bin",
+    symlink_target: "/vendor/firmware_mnt/image/bdwlan_corfur_ipa.bin",
+}
