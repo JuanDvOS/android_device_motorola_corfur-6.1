@@ -10,10 +10,10 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 # Inherit from corfur device
 $(call inherit-product, device/motorola/corfur/device.mk)
 
-# Inherit some common Lineage stuff.
-$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
+# Inherit the YAAP phone configuration.
+$(call inherit-product, vendor/yaap/config/common_full_phone.mk)
 
-PRODUCT_NAME := lineage_corfur
+PRODUCT_NAME := yaap_corfur
 PRODUCT_DEVICE := corfur
 PRODUCT_MANUFACTURER := motorola
 PRODUCT_BRAND := motorola

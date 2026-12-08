@@ -32,7 +32,6 @@ PRODUCT_PACKAGES += \
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResDevice \
-    LineageSDKResDevice \
     LineageSystemUIDevice \
     SystemUIResDevice \
     WifiResDevice

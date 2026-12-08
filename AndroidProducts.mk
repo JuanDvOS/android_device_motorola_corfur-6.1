@@ -4,9 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_corfur.mk
+    $(LOCAL_DIR)/yaap_corfur.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_corfur-cp2a-user \
-    lineage_corfur-cp2a-userdebug \
-    lineage_corfur-cp2a-eng
+    yaap_corfur-cp2a-user \
+    yaap_corfur-cp2a-userdebug \
+    yaap_corfur-cp2a-eng
