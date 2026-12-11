@@ -62,6 +62,13 @@ PRODUCT_PACKAGES += \
     init.vendor.st21nfc.rc \
     init.oem.fingerprint2.sh
 
+# Input
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/input/idc/uinput-fpc.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput-fpc.idc \
+    $(LOCAL_PATH)/input/idc/uinput_nav.idc:$(TARGET_COPY_OUT_VENDOR)/usr/idc/uinput_nav.idc \
+    $(LOCAL_PATH)/input/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-fpc.kl \
+    $(LOCAL_PATH)/input/keylayout/uinput_nav.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput_nav.kl
+
 # NFC
 PRODUCT_PACKAGES += \
     android.hardware.nfc-service.st \

@@ -1,21 +1,46 @@
-on property:ro.debuggable=1 && property:ro.adb.secure=0 && property:ro.persistent_properties.ready=true
-    setprop sys.usb.configfs 1
-    setprop persist.sys.usb.config adb
-    setprop sys.usb.config adb
+import /vendor/etc/init/hw/init.vendor.st21nfc.rc
 
 on post-fs
-    # Sensors
+    chown system system /sys/devices/platform/soc/4804000.ufshc/clkgate_enable
+    chown system system /sys/devices/platform/soc/4804000.ufshc/devfreq/4804000.ufshc/min_freq
     chown system system /sys/class/touchscreen/primary/double_tap_enabled
     chown system system /sys/class/touchscreen/primary/double_tap_pressed
 
-# Linux 6.1 keeps every vendor module in /vendor/lib/modules.
 on fs
     exec u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
-        goodix_brl_mmi mmi_charger bq2597x_mmi_iio mmi_discrete_charger_class sgm4154x_charger bq2589x_charger mmi_discrete_charger qpnp_adaptive_charge tcpc_class tcpc_rt1711h tcpc_sgm7220 rt_pd_manager mmi_discrete_turbo_charger
+        mmi-smbcharger-iio mmi_sc8549 mmi_parallel_charger_iio qpnp_adaptive_charge fm_ctrl
 
 on charger
     exec_background u:r:vendor_modprobe:s0 -- /vendor/bin/modprobe -a -d /vendor/lib/modules \
-        mmi_charger bq2597x_mmi_iio mmi_discrete_charger_class sgm4154x_charger bq2589x_charger mmi_discrete_charger qpnp_adaptive_charge tcpc_class tcpc_rt1711h tcpc_sgm7220 rt_pd_manager mmi_discrete_turbo_charger
+        mmi-smbcharger-iio mmi_sc8549 mmi_parallel_charger_iio qpnp_adaptive_charge
+
+on post-fs-data
+    exec_start vendor.ident-fps-overlay-sh
+    chown system system /dev/fpsensor
+    chmod 0660 /dev/fpsensor
+    chown system system /sys/devices/platform/soc/soc:fm_wcn39x0/elna_en
+    chmod 0660 /sys/devices/platform/soc/soc:fm_wcn39x0/elna_en
+    chown system system /sys/class/power_supply/cp-standalone/voltage_now
+    chown system system /sys/bus/iio/devices/iio:device5/in_index_sc8549_cp_enable_input
+    chmod 0644 /sys/class/power_supply/cp-standalone/voltage_now
+    chmod 0664 /sys/bus/iio/devices/iio:device5/in_index_sc8549_cp_enable_input
+
+on boot
+    chown system system /sys/class/capsense/reset
+    chown system system /sys/class/capsense/int_state
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch0/enable
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch0/poll_delay
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch1/enable
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch1/poll_delay
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch2/enable
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch2/poll_delay
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch3/enable
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch3/poll_delay
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch4/enable
+    chown root input /sys/class/sensors/Moto\ CapSense\ Ch4/poll_delay
+    chown system system /sys/devices/platform/soc/soc:mot,cam-actuator/onekey_actuator
+    chmod 0660 /sys/devices/platform/soc/soc:mot,cam-actuator/onekey_actuator
+    chmod 0666 /dev/gtp_tools
 
 service capsense_reset /vendor/bin/capsense_reset
     class core
