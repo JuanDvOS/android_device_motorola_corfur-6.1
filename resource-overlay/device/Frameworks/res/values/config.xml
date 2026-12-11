@@ -81,6 +81,7 @@
     </integer-array>
     <bool name="config_supportSystemNavigationKeys">true</bool>
     <bool name="config_fingerprintSupportsGestures">true</bool>
+    <string name="config_dozeDoubleTapSensorType" translatable="false">org.lineageos.sensor.double_tap</string>
     <bool name="config_dozeAlwaysOnDisplayAvailable">true</bool>
     <bool name="config_dozeAlwaysOnEnabled">false</bool>
     <string name="config_mms_user_agent" translatable="false">motog715G</string>
