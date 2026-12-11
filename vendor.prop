@@ -1,21 +1,24 @@
 # Audio
-persist.vendor.audio.fluence.voicecomm=false
-persist.vendor.audio.stereo_speaker.spin.enable=true
+persist.vendor.audio.fluence.voicecomm=true
 
 # Camera
 persist.vendor.camera.physical.num=4
 
 # Display
+debug.renderengine.blur_algorithm=kawase
+debug.sf.early.app.duration=9500000
+debug.sf.early.sf.duration=7500000
+debug.sf.earlyGl.app.duration=9500000
+debug.sf.earlyGl.sf.duration=8500000
 debug.sf.enable_hwc_vds=1
-ro.surface_flinger.has_wide_color_display=true
-ro.surface_flinger.wcg_composition_dataspace=143261696
-ro.vendor.display.foss=1
-vendor.display.disable_sdr_dimming=0
-vendor.display.enable_brightness_drm_prop=1
-vendor.display.foss.config=1
+debug.sf.late.app.duration=9500000
+debug.sf.late.sf.duration=8500000
+debug.sf.scroll_boost_refreshrate=60
+debug.sf.touch_boost_refreshrate=60
+ro.surface_flinger.has_wide_color_display=false
+ro.surface_flinger.set_idle_timer_ms=500
+ro.surface_flinger.uclamp.min=512
+ro.surface_flinger.use_smart_90_for_video=false
 
-# Radio
-ro.vendor.radio.imei.sv=26
-
-# Sensors
-ro.vendor.sensors.mot_ltv=true
+# NFC
+persist.vendor.nfc.st.multisim_fw_config=true

@@ -8,19 +8,21 @@ TARGET_SCREEN_HEIGHT := 2400
 TARGET_SCREEN_WIDTH := 1080
 
 # Screen
-TARGET_SCREEN_DENSITY := 400
+TARGET_SCREEN_DENSITY := 420
 
 # AAPT
 PRODUCT_AAPT_CONFIG := normal
-PRODUCT_AAPT_PREF_CONFIG := 400dpi
+PRODUCT_AAPT_PREF_CONFIG := 420dpi
 PRODUCT_AAPT_PREBUILT_DPI := xxxhdpi xxhdpi xhdpi hdpi
 
 # Shipping API level
-PRODUCT_SHIPPING_API_LEVEL := 31
+PRODUCT_SHIPPING_API_LEVEL := 30
 
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 
 # Inherit from motorola sm6375-common
+MOTOROLA_USES_VIRTUAL_AB := false
+SM6375_USES_SEC_NFC := false
 $(call inherit-product, device/motorola/sm6375-common/common.mk)
 
 # Overlays
@@ -71,11 +73,10 @@ $(foreach DEVICE_SKU, $(DEVICE_SKUS), \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.uicc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.uicc.xml \
     $(LOCAL_PATH)/permissions/unavail.android.hardware.nfc.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_$(DEVICE_SKU)/unavail.android.hardware.nfc.xml)
 
-# Touch firmware for recovery, which loads the touch drivers before /vendor
+# Touch firmware for recovery
 PRODUCT_COPY_FILES += \
-    $(foreach f,csot_goodix_cfg_group.bin goodix-csot-gt9916S-2201040d-61EA60E3-rhodep.bin \
-        goodix-tianma-gt9916S-2201040d-61EA66BC-rhodep.bin tianma_goodix_cfg_group.bin, \
-        vendor/motorola/rhodep/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/$(f))
+    $(foreach f,goodix_cfg_group.bin goodix_firmware.bin, \
+        vendor/motorola/corfur/proprietary/vendor/firmware/$(f):$(TARGET_COPY_OUT_VENDOR_RAMDISK)/lib/firmware/$(f))
 
 # Sensors
 PRODUCT_PACKAGES += \
@@ -90,4 +91,4 @@ $(call soong_config_set_bool,moto_sensors,udfps,false)
 PRODUCT_SOONG_NAMESPACES += $(LOCAL_PATH)
 
 # Inherit from vendor blobs
-$(call inherit-product, vendor/motorola/rhodep/rhodep-vendor.mk)
+$(call inherit-product, vendor/motorola/corfur/corfur-vendor.mk)
