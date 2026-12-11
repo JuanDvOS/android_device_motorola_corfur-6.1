@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 
 
-STOCK_SHA256 = '205b9ea8d3a12293e360c544af8f8e64afd07e488a515c0533c36238d7ebf19e'
+STOCK_SHA256 = '67241ae41808a5a26d211f88d03340cd2e0e81ca6311b1df1401334b982e9d3f'
 SITES = {0x12e94: bytes.fromhex('402740b9'), 0x12f34: bytes.fromhex('432740b9')}
 CAVE = 0x23c40
 LIMIT = 0x24000
