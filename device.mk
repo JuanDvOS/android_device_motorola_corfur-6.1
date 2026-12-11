@@ -25,6 +25,10 @@ MOTOROLA_USES_VIRTUAL_AB := false
 SM6375_USES_SEC_NFC := false
 $(call inherit-product, device/motorola/sm6375-common/common.mk)
 
+# Wi-Fi board data
+PRODUCT_PACKAGES += \
+    firmware_bdwlan_corfur_symlink
+
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResDevice \
