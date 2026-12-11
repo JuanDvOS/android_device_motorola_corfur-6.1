@@ -28,7 +28,7 @@ $(call inherit-product, device/motorola/sm6375-common/common.mk)
 # Overlays
 PRODUCT_PACKAGES += \
     FrameworksResDevice \
-    LineageApertureAppDevice \
+    LineageSDKResDevice \
     LineageSystemUIDevice \
     SystemUIResDevice \
     WifiResDevice
