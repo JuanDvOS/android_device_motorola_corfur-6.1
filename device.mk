@@ -60,6 +60,11 @@ TARGET_HAS_FM := true
 PRODUCT_PACKAGES += \
     FM2
 
+# Moto Camera 4
+TARGET_MOTCAMERA4 := corfur
+
+$(call inherit-product, vendor/motorola/MotCamera4-sm6375/motcamera4.mk)
+
 # Init
 PRODUCT_PACKAGES += \
     init.mmi.overlay.rc \
