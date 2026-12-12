@@ -4,9 +4,9 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/lineage_corfur.mk
+    $(LOCAL_DIR)/halcyon_corfur.mk
 
 COMMON_LUNCH_CHOICES := \
-    lineage_corfur-cp2a-user \
-    lineage_corfur-cp2a-userdebug \
-    lineage_corfur-cp2a-eng
+    halcyon_corfur-cp2a-user \
+    halcyon_corfur-cp2a-userdebug \
+    halcyon_corfur-cp2a-eng
